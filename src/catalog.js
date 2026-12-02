@@ -4,6 +4,8 @@
 // The church copy at familyworship.gracecommunityallentown.org (npm run build:church): no
 // support heart, and the church's Statement of Faith first among the confessions.
 export const CHURCH = import.meta.env?.MODE === "church";
+// Embedded inside the Oikos household app: Oikos colors, no title bar (src/oikos.css)
+export const OIKOS = import.meta.env?.MODE === "oikos";
 
 export const KINDS = {
     bible: { name: "Read", icon: "📖" },

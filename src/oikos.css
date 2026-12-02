@@ -1,0 +1,37 @@
+/* Oikos build (npm run build:oikos): Family Worship inside the Oikos household app.
+   Every rule is scoped to html.oikos, which main.js adds only in that build,
+   so the main and church builds look exactly as before. Colors match Oikos. */
+html.oikos {
+    --bg: #f4ecd8; --card: #fbf6e8; --ink: #2b2118; --muted: #6b5a47; --line: #cdbf9f;
+    --accent: #2f4a36; --accent-ink: #fbf6e8; --green: #2f4a36; --gold: #9a7228; --gold-soft: #eadfc3;
+    --done: #2f4a36; --done-soft: #dbe0c6; --missed: #eadfc3;
+    --header: #2f4a36; --shadow: none; --radius: 6px;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+    --sans: var(--serif);
+}
+@media (prefers-color-scheme: dark) {
+    html.oikos:root:not([data-theme="light"]) {
+        --bg: #1b1712; --card: #241f18; --ink: #efe5cf; --muted: #b5a68a; --line: #4a3f2e;
+        --accent: #a9c6a0; --accent-ink: #17210f; --green: #a9c6a0; --gold: #d4a94f; --gold-soft: #2f281d;
+        --done: #a9c6a0; --done-soft: #2f3b2a; --missed: #2f281d; --header: #241f18;
+    }
+}
+html.oikos[data-theme="dark"] {
+    --bg: #1b1712; --card: #241f18; --ink: #efe5cf; --muted: #b5a68a; --line: #4a3f2e;
+    --accent: #a9c6a0; --accent-ink: #17210f; --green: #a9c6a0; --gold: #d4a94f; --gold-soft: #2f281d;
+    --done: #a9c6a0; --done-soft: #2f3b2a; --missed: #2f281d; --header: #241f18;
+}
+/* Oikos already has a title bar around this: hide ours, except a slim Back bar when reading */
+.oikos .topbar { display: none; }
+.oikos .topbar:has(#back:not([hidden])) {
+    display: flex; position: static; background: var(--bg); color: var(--ink);
+    border-bottom: 1px solid var(--line); padding-top: .2rem; padding-bottom: .2rem;
+}
+.oikos .topbar .title-row, .oikos .topbar .support-wrap { display: none; }
+.oikos .topbar .icon-btn:hover { background: var(--gold-soft); }
+.oikos body, body.oikos { font-family: var(--serif); }
+.oikos .card { border-radius: 6px; box-shadow: none; border-color: var(--line); }
+.oikos .btn { border-radius: 6px; }
+.oikos .tabbar { background: var(--card); border-top: 3px double var(--gold); }
+.oikos .tabbar a.on::before { display: none; }
+.oikos main { padding-top: .6rem; }
